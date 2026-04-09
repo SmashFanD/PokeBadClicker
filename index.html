@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />   
+    <meta name="description" content="A bad pokemon clicker." />
+    <meta name="theme-color" content="#da3838" />
+    <meta name="keywords" content="PokeBadClicker" />
+    <meta name="news_keywords" content="PokeBadClicker" />
+    <meta name="distribution" content="Global" />
+    <meta http-equiv="audience" content="General" />
+    <meta property="og:title" content="PokeBadClicker" />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content="A bad pokemon clicker." />
+    <meta property="og:site_name" content="PokeBadClicker" />
+    <meta property="og:url" content="https://PokeBadClicker.net" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PokeBadClicker</title>
+    <style>
+      body {
+        padding: 0;
+        margin: 0;
+        display: block;
+        background: #484050;
+        overflow: hidden;
+      }
+
+      canvas {
+        max-width: 100%;
+        max-height: 100vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="PokeBadClicker"></div>
+    <script src="p5.min.js"></script>
+    <script type="module" src="src/gameloop.js"></script>
+  </body>
+</html>
