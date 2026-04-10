@@ -172,7 +172,6 @@ import {
   WonderSkinAbAttr,
 } from "./ab-attrs.js";
 import { AbilityId } from "../../enums/ability-id.js";
-import { ArenaTagType } from "../../enums/arena-tag-type.js";
 import { BattlerTagType } from "../../enums/battler-tag-type.js";
 import { MoveCategory } from "../../enums/move-category.js";
 import { MoveFlags } from "../../enums/move-flags.js";

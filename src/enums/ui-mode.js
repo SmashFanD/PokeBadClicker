@@ -1,31 +1,14 @@
 export const UiMode = {
-  MESSAGE: 0,
-  TITLE: 1,
-  COMMAND: 2,
-  FIGHT: 3,
-  ITEM: 4,
-  TARGET_SELECT: 5,
-  MODIFIER_SELECT: 6,
-  SAVE_SLOT: 7,
-  PARTY: 8,
-  SUMMARY: 9,
-  STARTER_SELECT: 10,
-  EVOLUTION_SCENE: 11,
-  EGG_HATCH_SCENE: 12,
-  EGG_HATCH_SUMMARY: 13,
-  CONFIRM: 14,
-  OPTION_SELECT: 15,
-  MENU: 16,
-  MENU_OPTION_SELECT: 17,
-  SETTINGS: 18,
-  SETTINGS_DISPLAY: 19,
-  SETTINGS_AUDIO: 20,
-  EGG_LIST: 27,
-  EGG_GACHA: 28,
-  LOADING: 29,
-  SESSION_RELOAD: 30,
-  UNAVAILABLE: 31,
-  RUN_INFO: 32,
-  AUTO_COMPLETE: 33,
-  DAYCARE: 34
+    TITLE: 0,
+    MENU: 1,
+    OPTIONS: 2,
+    INFO: 3,
+    POKEMON_CENTER: 4,
+    POKEMART: 5,
+    POKEMON: 6, //Pokemon team screen
+    POKEMON_SELECTED: 7, //Pokemon currently selected, show possible actions like info, moves
+    POKEMON_MOVE: 8, //Screen for selecting wich move the pokemon can use from its movepool
+    ITEM: 9, //Currently on item list screen, wait for selecting an usable item
+    ITEM_SELECTED: 10,
+    ITEM_TEAM: 11, //Wich pokemon the item should be used on ?
 }

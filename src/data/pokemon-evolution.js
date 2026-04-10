@@ -1,4 +1,4 @@
-import { speciesStarterCosts } from "../balance.js";
+import { speciesStarterAttr } from "../balance.js";
 import { SpeciesId } from "../enums/species-id.js";
 import { defaultStarterSpecies } from "./constant.js";
 
@@ -302,7 +302,7 @@ export function initPokemonStarters() {
   const starterKeys = Object.keys(pokemonPrevolutions);
   starterKeys.forEach(pk => {
     const prevolution = pokemonPrevolutions[pk];
-    if (Object.hasOwn(speciesStarterCosts, prevolution)) {
+    if (Object.hasOwn(speciesStarterAttr, prevolution)) {
       pokemonStarters[pk] = prevolution;
     } else {
       pokemonStarters[pk] = pokemonPrevolutions[prevolution];

@@ -1,3 +1,5 @@
+import { CANVAS_HEIGHT, CANVAS_WIDTH } from "../utils.js"
+
 export const TextBoxTitleData = {
     ID: 3,
     COLOR: [130, 20, 20],
@@ -87,4 +89,13 @@ export const BgBoxGreenTop = {
     Y: 6,
     SIZE_X: 110,
     SIZE_Y: 1068,
+}
+export const BoxStyle = {
+    BOTTOM_LINE_BLACK: {
+        COLOR: 0,
+        X: 0,
+        Y: CANVAS_HEIGHT,
+        SIZE_X: CANVAS_WIDTH,
+        SIZE_Y: -30,
+    }
 }

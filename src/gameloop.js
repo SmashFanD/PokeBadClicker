@@ -1,5 +1,4 @@
 import { ConfigUI } from './system.js';
-import { fpsRecorder } from './fps.js';
 import { globalScene } from './global-scene.js';
 import { CANVAS_HEIGHT, CANVAS_WIDTH, FPS, PAUSE } from './utils.js';
 import { UI_Draw } from './ui/ui-draw.js';
@@ -13,7 +12,7 @@ window.addEventListener("keydown", (e) => {
 
 new p5((p) => {
   let font;
-  const ui = new UI_Draw(p)
+  const ui = new UI_Draw()
 
   p.preload = () => {
     p.frameRate(FPS)
@@ -30,11 +29,11 @@ new p5((p) => {
   }
   p.draw = () => {
     if (PAUSE) {
-        return
+      return
     }
     ui.update()
-    ui.draw()
-    fpsRecorder.update()
+    p.clear()
+    ui.draw(p)
     //fpsRecorder.draw()
     //console.log(fpsRecorder.fps)
   }

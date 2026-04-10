@@ -7,7 +7,6 @@ import { saveData } from "./save.js"
 
 //check what need to be loaded on launch
 class LoadingScene {
-    KEY = "loading"
     musicBg = SND_Background.END
     imgBg = IMG_Background.END
 
@@ -27,7 +26,6 @@ class LoadingScene {
         globalScene.music.loadBgAudioBuffer(SND_Background.EVOLUTION_MINOR_FANFARE.SRC)
         globalScene.music.loadBgAudioBuffer(SND_Background.EVOLUTION.SRC)
         globalScene.music.loadBgAudioBuffer(SND_Background.EVOLUTION_FANFARE.SRC)
-        console.log(this.musicBg)
 
         //load Snd
 
@@ -36,55 +34,10 @@ class LoadingScene {
         this.imgSelector = p.loadImage(IMG_UI.SELECTOR)
 
         let files = [
-          "ability.json",
-          "ability-trigger.json",
-          "arena-flyout.json",
-          "battle.json",
-          "battle-info.json",
-          "battle-message-ui-handler.json",
-          "battler-tags.json",
-          "battle-scene.json",
-          "berry.json",
-          "bgm-name.json",
-          "biomes.json",
-          "command-ui-handler.json",
-          "common.json",
-          "dialogue.json",
-          "dialogue-misc.json",
-          "egg.json",
-          "fight-ui-handler.json",
-          "game-data.json",
-          "growth.json",
-          "menu.json",
-          "menu-ui-handler.json",
-          "modifier.json",
-          "modifier-select-ui-handler.json",
-          "modifier-type.json",
-          "move.json",
-          "move-trigger.json",
-          "nature.json",
-          "party-ui-handler.json",
-          "pokemon.json",
-          "pokemon-category.json",
-          "pokemon-evolutions.json",
-          "pokemon-info.json",
-          "pokemon-info-container.json",
-          "pokemon-summary.json",
-          "save-slot-select-ui-handler.json",
-          "settings.json",
-          "starter-select-ui-handler.json",
-          "status-effect.json",
-          "terrain.json",
-          "trainer-classes.json",
-          "trainer-names.json",
-          "trainers-common.json",
-          "trainer-titles.json",
-          "weather.json"
+          "title.json"
         ]
         await loadFromJSON(files, 'locale/en')
-
-
-        initializeGame();
+        initializeGame()
     }
 
 }
@@ -100,5 +53,4 @@ async function loadFromJSON(fileNames, pathExt) {
       i18next.i18n[keyName] = content;
     }
   }
-  console.log('Localization data loaded:', i18next.i18n);
-} //"trainers-common.json" keyName should become "trainersCommon", not "trainers-common"
+}

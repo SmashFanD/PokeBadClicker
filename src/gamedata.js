@@ -1,4 +1,4 @@
-import { speciesStarterCosts } from "./balance.js";
+import { speciesStarterAttr } from "./balance.js";
 import { defaultStarterSpecies } from "./data/constant.js";
 import { allSpecies } from "./data/data-list.js";
 import { pokemonPrevolutions } from "./data/pokemon-evolution.js";
@@ -6,6 +6,7 @@ import { AbilityAttr } from "./enums/ability-attr.js";
 import { DexAttr } from "./enums/dex-attr.js";
 import {  GameDataType } from "./enums/gamedatatype.js"
 import { Nature } from "./enums/nature.js";
+import { globalScene } from "./global-scene.js";
 import { resetSettings } from "./system/settings/settings.js";
 import { randItem } from "./utils.js";
 
@@ -23,11 +24,8 @@ function getDataTypeKey(gameDataType, slotId)  {
   }
 }
 const systemShortKeys = {
-  natureAttr: "$na",
   ivs: "$i",
   moveset: "$m",
-  friendship: "$f",
-  abilityAttr: "$a",
   valueReduction: "$vr",
 };
 export class GameData {
@@ -36,7 +34,6 @@ export class GameData {
     this.starterData = {};
     this.eggs = [];
     this.initDexData();
-    this.initStarterData();
   }
 
   getSystemSaveData() {
@@ -537,7 +534,6 @@ export class GameData {
 
     for (const species of allSpecies) {
       data[species.speciesId] = {
-        natureAttr: 0,
         ivs: [0, 0, 0, 0, 0, 0]
       };
     }
@@ -545,16 +541,8 @@ export class GameData {
     const defaultStarterAttr =
       DexAttr.NON_SHINY | DexAttr.MALE | DexAttr.FEMALE | DexAttr.DEFAULT_FORM;
 
-    const defaultStarterNatures = [];
-
-    const neutralNatures = [Nature.HARDY, Nature.DOCILE, Nature.SERIOUS, Nature.BASHFUL, Nature.QUIRKY];
-    for (const _ of defaultStarterSpecies) {
-      defaultStarterNatures.push(randItem(neutralNatures));
-    }
-
     for (let ds = 0; ds < defaultStarterSpecies.length; ds++) {
       const entry = data[defaultStarterSpecies[ds]];
-      entry.natureAttr = 1 << (defaultStarterNatures[ds] + 1);
       for (const i in entry.ivs) {
         entry.ivs[i] = 0;
       }
@@ -562,122 +550,6 @@ export class GameData {
 
     this.defaultDexData = { ...data };
     this.dexData = data;
-  }
-
-  initStarterData() {
-    const starterData = {};
-
-    const starterSpeciesIds = Object.keys(speciesStarterCosts).map(k => Number.parseInt(k));
-
-    for (const speciesId of starterSpeciesIds) {
-      starterData[speciesId] = {
-        moveset: null,
-        abilityAttr: defaultStarterSpecies.includes(speciesId) ? AbilityAttr.ABILITY_1 : 0,
-      };
-    }
-
-    this.starterData = starterData;
-  }
-
-  /**
-   *
-   * @param pokemon
-   * @param incrementCount
-   * @param fromEgg
-   * @param showMessage
-   * @returns `true` if Pokemon catch unlocked a new starter, `false` if Pokemon catch did not unlock a starter
-   */
-  setPokemonCaught(pokemon, showMessage) {
-    return this.setPokemonSpeciesCaught(pokemon, pokemon.species, showMessage);
-  }
-
-  /**
-   *
-   * @param pokemon
-   * @param species
-   * @param incrementCount
-   * @param fromEgg
-   * @param showMessage
-   * @returns `true` if Pokemon catch unlocked a new starter, `false` if Pokemon catch did not unlock a starter
-   */
-  setPokemonSpeciesCaught(
-    pokemon,
-    species,
-    showMessage,
-  ) {
-    return new Promise<boolean>(resolve => {
-      const dexEntry = this.dexData[species.speciesId];
-      const formIndex = pokemon.formIndex;
-
-      // If the caught form is a battleform, we want to also mark the base form as caught.
-      // This snippet assumes that the base form has formIndex equal to 0, which should be
-      // always true except for the case of Urshifu.
-      const formKey = pokemon.getFormKey();
-
-      // Unlock ability
-      if (speciesStarterCosts.hasOwnProperty(species.speciesId)) {
-        this.starterData[species.speciesId].abilityAttr |=
-          pokemon.abilityIndex !== 1 || pokemon.species.ability2
-            ? 1 << pokemon.abilityIndex
-            : AbilityAttr.ABILITY_HIDDEN;
-      }
-
-      // Unlock nature
-      dexEntry.natureAttr |= 1 << (pokemon.nature + 1);
-
-      const hasPrevolution = pokemonPrevolutions.hasOwnProperty(species.speciesId);
-
-      if (!hasPrevolution) {
-          //should reduce starter cost directly instead of adding candy
-          this.addStarterCandy(species.speciesId, 1 * shinyBonus * eggOrBossBonus);
-      }
-
-      const checkPrevolution = (newStarter) => {
-        if (hasPrevolution) {
-          const prevolutionSpecies = pokemonPrevolutions[species.speciesId];
-          this.setPokemonSpeciesCaught(
-            pokemon,
-            getPokemonSpecies(prevolutionSpecies),
-            showMessage,
-          ).then(result => resolve(result));
-        } else {
-          resolve(newStarter);
-        }
-      };
-
-      if (speciesStarterCosts.hasOwnProperty(species.speciesId)) {
-        //should check if pokemon has its cost reduced instead of check for message
-        if (!showMessage) {
-          resolve(true);
-          return;
-        }
-        globalScene.playSound("level_up_fanfare");
-        globalScene.ui.showText(
-          i18next.t("battle:addedAsAStarter", { pokemonName: species.name }),
-          null,
-          () => checkPrevolution(true),
-          null,
-          true,
-        );
-      } else {
-        checkPrevolution(false);
-      }
-    });
-  }
-
-  /**
-   * Unlocks the given {@linkcode Nature} for a {@linkcode PokemonSpecies} and its prevolutions.
-   * Will fail silently if root species has not been unlocked
-   */
-  unlockSpeciesNature(species, nature) {
-    //recursively unlock nature for species and prevolutions
-    const _unlockSpeciesNature = (speciesId) => {
-      this.dexData[speciesId].natureAttr |= 1 << (nature + 1);
-      if (pokemonPrevolutions.hasOwnProperty(speciesId)) {
-        _unlockSpeciesNature(pokemonPrevolutions[speciesId]);
-      }
-    };
-    _unlockSpeciesNature(species.speciesId);
   }
 
   updateSpeciesDexIvs(speciesId, ivs) {
@@ -746,8 +618,9 @@ export class GameData {
     return ret;
   }
 
+  //should increase based on the number you have of this pkm species
   getSpeciesStarterValue(speciesId) {
-    const baseValue = speciesStarterCosts[speciesId];
+    const baseValue = speciesStarterAttr[speciesId].cost;
     let value = baseValue;
 
     const decrementValue = (value) => {

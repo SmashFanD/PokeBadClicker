@@ -1,8 +1,8 @@
 export const IMG_Background = {
-    END: "./image/background/end_bg.png",
+    END: "./img/background/end_bg.png",
 }
 
 export const IMG_UI = {
-    CURSOR: "./image/ui/cursor.png",
-    SELECTOR: "./image/ui/selector.png",
+    CURSOR: "./img/ui/cursor.png",
+    SELECTOR: "./img/ui/selector.png",
 }

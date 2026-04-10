@@ -11,7 +11,7 @@ export function drawBox(p, boxStyle) {
     deleteCachedBox(boxStyle);
     p.rect(posX, posY, sizeX, sizeY);          
 }
-export function setText(p, content, style, msgIndex) {
+export function setText(p, content, style, msgIndex, indexHori) {
     //We want to store a number of lines to be displayed in BattleLog, like Showdown does ?
     if (style === TextBattleData) updateBattleLogText(content);
     if (!msgIndex) msgIndex = 0
@@ -24,11 +24,12 @@ export function setText(p, content, style, msgIndex) {
     const size = style.SIZE;
     const maxCharLine = style.MAX_CHAR || 10000;
     const align = style.CENTER ? p.CENTER : false;
+    const space = style.SPACE
 
     setDrawData(p, color, sizeOutline, colorOutline);
     deleteCachedMsg(style); //For later?
     if (content.length <= maxCharLine) {
-        drawText(p, content, posX, posY + msgIndex * size, size);
+        drawText(p, content, posX + (indexHori ? space * msgIndex : 0), posY + (indexHori ? 0 : msgIndex * size), size);
         return;
     }
     const lines = wordWrap(content, Math.floor(content.length / 2 - 1));

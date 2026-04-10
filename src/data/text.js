@@ -1,3 +1,5 @@
+import { CANVAS_HEIGHT } from "../utils.js";
+
 export const TextBattleData = {
     ID: 0,
     COLOR: 255,
@@ -108,4 +110,14 @@ export const TextBattleLogData = {
     SIZE: 50,
     MAX_CHAR: 120,
     MAX_LINE: 16,
+}
+
+export const TextStyle = {
+    BOTTOM_GAME: {
+        COLOR: 255,
+        X: 12,
+        Y: CANVAS_HEIGHT - 4,
+        SIZE: 30,
+        SPACE: 260
+    }
 }

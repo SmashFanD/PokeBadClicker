@@ -2,17 +2,13 @@ export const UiChoiceType = {
     TITLE: 0,
     MENU: 1,
     OPTIONS: 2,
-    STARTER: 3,
-    //pokemon action select screen
-    POKEMON: 4,
-    //Move select screen
-    MOVE: 5,
-    ITEM: 6,
-    ITEM_USE: 7,
-    ITEM_TEAM: 8,
-    TEAM: 9, //Team screen
-    TEAM_BATTLE: 10, //Team screen in battle when selecting the pokemon option
-    TEAM_FORCED_SWITCH: 11, //Team screen in battle when forced to switch
-    TEAM_MOVE_SELECT: 12, //Team screen in battle when selecting a move that affect a team member
-    YES_NO: 13
+    INFO: 3,
+    POKEMON_CENTER: 4,
+    POKEMART: 5,
+    POKEMON: 6, //Pokemon team screen
+    POKEMON_SELECTED: 7, //Pokemon currently selected, show possible actions like info, moves
+    POKEMON_MOVE: 8, //Screen for selecting wich move the pokemon can use from its movepool
+    ITEM: 9, //Currently on item list screen, wait for selecting an usable item
+    ITEM_SELECTED: 10,
+    ITEM_TEAM: 11, //Wich pokemon the item should be used on ?
 }
